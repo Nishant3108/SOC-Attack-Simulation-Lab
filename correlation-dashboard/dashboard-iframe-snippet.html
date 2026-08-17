@@ -1,0 +1,14 @@
+<!-- Embedded Grafana panel in the custom Flask SOC dashboard -->
+<!-- Requires Grafana anonymous viewer access + GF_SECURITY_ALLOW_EMBEDDING=true -->
+<div class="bottom-grid">
+    <div class="panel glass" style="grid-column: 1 / -1;">
+        <div class="panel-title">Correlated Attack Timeline (Grafana)</div>
+        <iframe
+            src="http://<YOUR_PI_IP>:3000/d-solo/adzttml/suricata-alert-volume-dashboard?orgId=1&from=now-24h&to=now&timezone=browser&theme=dark&panelId=1&refresh=30s"
+            width="100%"
+            height="300"
+            frameborder="0"
+            style="border-radius: 8px;">
+        </iframe>
+    </div>
+</div>
