@@ -1,0 +1,17 @@
+[Unit]
+Description=IPvlan host shim for Samba AD DC networking
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/sbin/ip link add ipvlan-shim link wlan0 type ipvlan mode l2
+ExecStart=/sbin/ip addr add 192.168.12.151/32 dev ipvlan-shim
+ExecStart=/sbin/ip link set ipvlan-shim up
+ExecStart=/sbin/ip route add 192.168.12.150/32 dev ipvlan-shim
+ExecStop=/sbin/ip link delete ipvlan-shim
+
+[Install]
+WantedBy=multi-user.target
