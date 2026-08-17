@@ -1,0 +1,19 @@
+# Secrets / credentials
+*.pem
+*.key
+wg0.conf
+*private*
+*secret*
+
+# Environment files
+.env
+
+# Logs (bulky, not needed in repo)
+*.log
+suricata-samba-logs/
+zeek-samba-logs/
+promtail-config/positions.yaml
+
+# OS/editor junk
+.DS_Store
+*.swp
